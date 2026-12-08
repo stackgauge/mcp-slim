@@ -26,10 +26,13 @@ export interface CandidatePath {
  */
 export function getCandidatePaths(platform: NodeJS.Platform = process.platform): CandidatePath[] {
   const home = os.homedir();
-  const candidates: CandidatePath[] = [];
+  const candidates: CandidatePath[] = [
+    // Project-local config (committed to the repo; used in CI and by Claude Code)
+    { source: 'Project (.mcp.json)', path: path.join(process.cwd(), '.mcp.json') },
+  ];
 
   if (platform === 'darwin') {
-    candidates.push({
+      candidates.push({
       source: 'Claude Desktop',
       path: path.join(home, 'Library', 'Application Support', 'Claude', 'claude_desktop_config.json'),
     });
